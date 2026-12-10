@@ -1,0 +1,14 @@
+  HWND GetHandle() const{ return m_hWnd; }
+  operator HWND() const { return m_hWnd; }
+  LONG GetStyle() const { return (LONG)::GetWindowLongPtr(m_hWnd,GWL_STYLE); }
+  LONG GetExStyle() const { return (LONG)::GetWindowLongPtr(m_hWnd,GWL_EXSTYLE); }
+  void SetStyle(LONG s)
+  {
+    ::SetWindowLongPtr(m_hWnd,GWL_STYLE,(LONG_PTR)s);
+    ::SetWindowPos(m_hWnd,0,0,0,0,0,SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE | SWP_FRAMECHANGED);
+  }
+  void SetExStyle(LONG s)
+  {
+    ::SetWindowLongPtr(m_hWnd,GWL_EXSTYLE,(LONG_PTR)s);
+    ::SetWindowPos(m_hWnd,0,0,0,0,0,SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE | SWP_FRAMECHANGED);
+  }

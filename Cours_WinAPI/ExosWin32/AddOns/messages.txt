@@ -1,0 +1,32 @@
+    case WM_PAINT:       res=WmPaint(hWnd,wP,lP); break;
+    case WM_TIMER:       res=WmTimer(hWnd,wP,lP); break;
+    case WM_CLOSE:       res=WmClose(hWnd,wP,lP); break;
+    case WM_COMMAND:     res=WmCommand(hWnd,wP,lP); break;
+    case WM_CREATE:      res=WmCreate(hWnd,wP,lP); break;
+    case WM_KEYUP:       res=WmKeyUp(hWnd,wP,lP); break;
+    case WM_KEYDOWN:     res=WmKeyDown(hWnd,wP,lP); break;
+    case WM_LBUTTONDOWN: res=WmLButtonDown(hWnd,wP,lP); break;
+    case WM_MBUTTONDOWN: res=WmMButtonDown(hWnd,wP,lP); break;
+    case WM_RBUTTONDOWN: res=WmRButtonDown(hWnd,wP,lP); break;
+    case WM_LBUTTONUP:   res=WmLButtonUp(hWnd,wP,lP); break;
+    case WM_MBUTTONUP:   res=WmMButtonUp(hWnd,wP,lP); break;
+    case WM_RBUTTONUP:   res=WmRButtonUp(hWnd,wP,lP); break;
+    case WM_MOUSEMOVE:   res=WmMouseMove(hWnd,wP,lP); break;
+    case WM_DROPFILES:   res=WmDropFiles(hWnd,wP,lP); break;
+    case WM_DESTROY: 
+
+  virtual LRESULT WmPaint(HWND hWnd, WPARAM wP, LPARAM lP) { return -1;}
+  virtual LRESULT WmTimer(HWND hWnd, WPARAM wP, LPARAM lP) { return -1;}
+  virtual LRESULT WmClose(HWND hWnd, WPARAM wP, LPARAM lP) { return -1;}
+  virtual LRESULT WmCommand(HWND hWnd, WPARAM wP, LPARAM lP) { return -1;}
+  virtual LRESULT WmCreate(HWND hWnd, WPARAM wP, LPARAM lP) { return -1;}
+  virtual LRESULT WmKeyUp(HWND hWnd, WPARAM wP, LPARAM lP) { return -1;}
+  virtual LRESULT WmKeyDown(HWND hWnd, WPARAM wP, LPARAM lP) { return -1;}
+  virtual LRESULT WmLButtonDown(HWND hWnd, WPARAM wP, LPARAM lP) { return -1;}
+  virtual LRESULT WmMButtonDown(HWND hWnd, WPARAM wP, LPARAM lP) { return -1;}
+  virtual LRESULT WmRButtonDown(HWND hWnd, WPARAM wP, LPARAM lP) { return -1;}
+  virtual LRESULT WmLButtonUp(HWND hWnd, WPARAM wP, LPARAM lP) { return -1;}
+  virtual LRESULT WmMButtonUp(HWND hWnd, WPARAM wP, LPARAM lP) { return -1;}
+  virtual LRESULT WmRButtonUp(HWND hWnd, WPARAM wP, LPARAM lP) { return -1;}
+  virtual LRESULT WmMouseMove(HWND hWnd, WPARAM wP, LPARAM lP) { return -1;}
+  virtual LRESULT WmDropFiles(HWND hWnd, WPARAM wP, LPARAM lP) { return -1;}

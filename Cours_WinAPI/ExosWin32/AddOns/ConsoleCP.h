@@ -1,0 +1,169 @@
+#ifndef _CONSOLE_CP_
+#define _CONSOLE_CP_
+#include <windows.h>
+
+// the default console code page for French Windows is OEM_850 (DOS legacy)
+// this class use as default ctor the code page ANSI_1252 but the console MUST use a non-raster font
+// UTF8/16/32 are not supported by WinAPIs as console code pages
+// (but can be used as source/destination CP for MB<->Wide char API functions)
+class ConsoleCodePage
+{
+  UINT oldCP;
+public:
+  static const UINT IBM_037       =   037; //IBM EBCDIC US-Canada
+  static const UINT OEM_437       =   437; //OEM United States
+  static const UINT IBM_500       =   500; //IBM EBCDIC International
+  static const UINT Arabic_708    =   708; //Arabic (ASMO 708)
+  static const UINT Arabic_709    =   709; //Arabic (ASMO-449+, BCON V4)
+  static const UINT Arabic_710    =   710; //Arabic - Transparent Arabic
+  static const UINT Arabic_720    =   720; //Arabic (Transparent ASMO); Arabic (DOS)
+  static const UINT OEM_737       =   737; //OEM Greek (formerly 437G); Greek (DOS)
+  static const UINT OEM_775       =   775; //OEM Baltic; Baltic (DOS)
+  static const UINT OEM_850       =   850; //OEM Multilingual Latin 1; Western European (DOS)
+  static const UINT OEM_852       =   852; //OEM Latin 2; Central European (DOS)
+  static const UINT OEM_855       =   855; //OEM Cyrillic (primarily Russian)
+  static const UINT OEM_857       =   857; //OEM Turkish; Turkish (DOS)
+  static const UINT OEM_858       =   858; //OEM Multilingual Latin 1 + Euro symbol
+  static const UINT OEM_860       =   860; //OEM Portuguese; Portuguese (DOS)
+  static const UINT OEM_861       =   861; //OEM Icelandic; Icelandic (DOS)
+  static const UINT OEM_862       =   862; //OEM Hebrew; Hebrew (DOS)
+  static const UINT OEM_863       =   863; //OEM French Canadian; French Canadian (DOS)
+  static const UINT OEM_864       =   864; //OEM Arabic; Arabic (864)
+  static const UINT OEM_865       =   865; //OEM Nordic; Nordic (DOS)
+  static const UINT OEM_866       =   866; //OEM Russian; Cyrillic (DOS)
+  static const UINT OEM_869       =   869; //OEM Modern Greek; Greek, Modern (DOS)
+  static const UINT IBM_870       =   870; //IBM EBCDIC Multilingual/ROECE (Latin 2); IBM EBCDIC Multilingual Latin 2
+  static const UINT OEM_874       =   874; //ANSI/OEM Thai (ISO 8859-11); Thai (Windows)
+  static const UINT IBM_875       =   875; //IBM EBCDIC Greek Modern
+  static const UINT OEM_932       =   932; //ANSI/OEM Japanese; Japanese (Shift-JIS)
+  static const UINT OEM_936       =   936; //ANSI/OEM Simplified Chinese (PRC, Singapore); Chinese Simplified (GB2312)
+  static const UINT OEM_949       =   949; //ANSI/OEM Korean (Unified Hangul Code)
+  static const UINT OEM_950       =   950; //ANSI/OEM Traditional Chinese (Taiwan; Hong Kong SAR, PRC); Chinese Traditional (Big5)
+  static const UINT IBM_1026      =  1026; //IBM EBCDIC Turkish (Latin 5)
+  static const UINT IBM_1047      =  1047; //IBM EBCDIC Latin 1/Open System
+  static const UINT IBM_1140      =  1140; //IBM EBCDIC US-Canada (037 + Euro symbol); IBM EBCDIC (US-Canada-Euro)
+  static const UINT IBM_1141      =  1141; //IBM EBCDIC Germany (20273 + Euro symbol); IBM EBCDIC (Germany-Euro)
+  static const UINT IBM_1142      =  1142; //IBM EBCDIC Denmark-Norway (20277 + Euro symbol); IBM EBCDIC (Denmark-Norway-Euro)
+  static const UINT IBM_1143      =  1143; //IBM EBCDIC Finland-Sweden (20278 + Euro symbol); IBM EBCDIC (Finland-Sweden-Euro)
+  static const UINT IBM_1144      =  1144; //IBM EBCDIC Italy (20280 + Euro symbol); IBM EBCDIC (Italy-Euro)
+  static const UINT IBM_1145      =  1145; //IBM EBCDIC Latin America-Spain (20284 + Euro symbol); IBM EBCDIC (Spain-Euro)
+  static const UINT IBM_1146      =  1146; //IBM EBCDIC United Kingdom (20285 + Euro symbol); IBM EBCDIC (UK-Euro)
+  static const UINT IBM_1147      =  1147; //IBM EBCDIC France (20297 + Euro symbol); IBM EBCDIC (France-Euro)
+  static const UINT IBM_1148      =  1148; //IBM EBCDIC International (500 + Euro symbol); IBM EBCDIC (International-Euro)
+  static const UINT IBM_1149      =  1149; //IBM EBCDIC Icelandic (20871 + Euro symbol); IBM EBCDIC (Icelandic-Euro)
+  static const UINT UTF16_LE      =  1200; //Unicode UTF-16, little endian byte order (BMP of ISO 10646); available only to managed applications
+  static const UINT UTF16_BE      =  1201; //Unicode UTF-16, big endian byte order; available only to managed applications
+  static const UINT ANSI_1250     =  1250; //ANSI Central European; Central European (Windows)
+  static const UINT ANSI_1251     =  1251; //ANSI Cyrillic; Cyrillic (Windows)
+  static const UINT ANSI_1252     =  1252; //ANSI Latin 1; Western European (Windows)
+  static const UINT ANSI_1253     =  1253; //ANSI Greek; Greek (Windows)
+  static const UINT ANSI_1254     =  1254; //ANSI Turkish; Turkish (Windows)
+  static const UINT ANSI_1255     =  1255; //ANSI Hebrew; Hebrew (Windows)
+  static const UINT ANSI_1256     =  1256; //ANSI Arabic; Arabic (Windows)
+  static const UINT ANSI_1257     =  1257; //ANSI Baltic; Baltic (Windows)
+  static const UINT ANSI_1258     =  1258; //ANSI/OEM Vietnamese; Vietnamese (Windows)
+  static const UINT KOR_1361      =  1361; //Korean (Johab)
+  static const UINT Mac_10000     = 10000; //MAC Roman; Western European (Mac)
+  static const UINT Mac_10001     = 10001; //Japanese (Mac)
+  static const UINT Mac_10002     = 10002; //MAC Traditional Chinese (Big5); Chinese Traditional (Mac)
+  static const UINT Mac_10003     = 10003; //Korean (Mac)
+  static const UINT Mac_10004     = 10004; //Arabic (Mac)
+  static const UINT Mac_10005     = 10005; //Hebrew (Mac)
+  static const UINT Mac_10006     = 10006; //Greek (Mac)
+  static const UINT Mac_10007     = 10007; //Cyrillic (Mac)
+  static const UINT Mac_10008     = 10008; //MAC Simplified Chinese (GB 2312); Chinese Simplified (Mac)
+  static const UINT Mac_10010     = 10010; //Romanian (Mac)
+  static const UINT Mac_10017     = 10017; //Ukrainian (Mac)
+  static const UINT Mac_10021     = 10021; //Thai (Mac)
+  static const UINT Mac_10029     = 10029; //MAC Latin 2; Central European (Mac)
+  static const UINT Mac_10079     = 10079; //Icelandic (Mac)
+  static const UINT Mac_10081     = 10081; //Turkish (Mac)
+  static const UINT Mac_10082     = 10082; //Croatian (Mac)
+  static const UINT UTF32_LE      = 12000; //Unicode UTF-32, little endian byte order; available only to managed applications
+  static const UINT UTF32_BE      = 12001; //Unicode UTF-32, big endian byte order; available only to managed applications
+  static const UINT Taiwan_20000  = 20000; //CNS Taiwan; Chinese Traditional (CNS)
+  static const UINT Taiwan_20001  = 20001; //TCA Taiwan
+  static const UINT Taiwan_20002  = 20002; //Eten Taiwan; Chinese Traditional (Eten)
+  static const UINT Taiwan_20003  = 20003; //IBM5550 Taiwan
+  static const UINT Taiwan_20004  = 20004; //TeleText Taiwan
+  static const UINT Taiwan_20005  = 20005; //Wang Taiwan
+  static const UINT IA5_20105     = 20105; //IA5 (IRV International Alphabet No. 5, 7-bit); Western European (IA5)
+  static const UINT IA5_20106     = 20106; //IA5 German (7-bit)
+  static const UINT IA5_20107     = 20107; //IA5 Swedish (7-bit)
+  static const UINT IA5_20108     = 20108; //IA5 Norwegian (7-bit)
+  static const UINT OEM_20127     = 20127; //US-ASCII (7-bit)
+  static const UINT OEM_20261     = 20261; //T.61
+  static const UINT ISO_20269     = 20269; //ISO 6937 Non-Spacing Accent
+  static const UINT IBM_20273     = 20273; //IBM EBCDIC Germany
+  static const UINT IBM_20277     = 20277; //IBM EBCDIC Denmark-Norway
+  static const UINT IBM_20278     = 20278; //IBM EBCDIC Finland-Sweden
+  static const UINT IBM_20280     = 20280; //IBM EBCDIC Italy
+  static const UINT IBM_20284     = 20284; //IBM EBCDIC Latin America-Spain
+  static const UINT IBM_20285     = 20285; //IBM EBCDIC United Kingdom
+  static const UINT IBM_20290     = 20290; //IBM EBCDIC Japanese Katakana Extended
+  static const UINT IBM_20297     = 20297; //IBM EBCDIC France
+  static const UINT IBM_20420     = 20420; //IBM EBCDIC Arabic
+  static const UINT IBM_20423     = 20423; //IBM EBCDIC Greek
+  static const UINT IBM_20424     = 20424; //IBM EBCDIC Hebrew
+  static const UINT IBM_20833     = 20833; //IBM EBCDIC Korean Extended
+  static const UINT IBM_20838     = 20838; //IBM EBCDIC Thai
+  static const UINT OEM_20866     = 20866; //Russian (KOI8-R); Cyrillic (KOI8-R)
+  static const UINT IBM_20871     = 20871; //IBM EBCDIC Icelandic
+  static const UINT IBM_20880     = 20880; //IBM EBCDIC Cyrillic Russian
+  static const UINT IBM_20905     = 20905; //IBM EBCDIC Turkish
+  static const UINT IBM_20924     = 20924; //IBM EBCDIC Latin 1/Open System (1047 + Euro symbol)
+  static const UINT JAP_20932     = 20932; //Japanese (JIS 0208-1990 and 0212-1990)
+  static const UINT CHI_20936     = 20936; //Simplified Chinese (GB2312); Chinese Simplified (GB2312-80)
+  static const UINT KOR_20949     = 20949; //Korean Wansung
+  static const UINT IBM_21025     = 21025; //IBM EBCDIC Cyrillic Serbian-Bulgarian
+  static const UINT DEP_21027     = 21027; //(deprecated)
+  static const UINT UKR_21866     = 21866; //Ukrainian (KOI8-U); Cyrillic (KOI8-U)
+  static const UINT ISO_28591     = 28591; //ISO 8859-1 Latin 1; Western European (ISO)
+  static const UINT ISO_28592     = 28592; //ISO 8859-2 Central European; Central European (ISO)
+  static const UINT ISO_28593     = 28593; //ISO 8859-3 Latin 3
+  static const UINT ISO_28594     = 28594; //ISO 8859-4 Baltic
+  static const UINT ISO_28595     = 28595; //ISO 8859-5 Cyrillic
+  static const UINT ISO_28596     = 28596; //ISO 8859-6 Arabic
+  static const UINT ISO_28597     = 28597; //ISO 8859-7 Greek
+  static const UINT ISO_28598     = 28598; //ISO 8859-8 Hebrew; Hebrew (ISO-Visual)
+  static const UINT ISO_28599     = 28599; //ISO 8859-9 Turkish
+  static const UINT ISO_28603     = 28603; //ISO 8859-13 Estonian
+  static const UINT ISO_28605     = 28605; //ISO 8859-15 Latin 9
+  static const UINT EUR_29001     = 29001; //Europa 3
+  static const UINT ISO_38598     = 38598; //ISO 8859-8 Hebrew; Hebrew (ISO-Logical)
+  static const UINT ISO_50220     = 50220; //ISO 2022 Japanese with no halfwidth Katakana; Japanese (JIS)
+  static const UINT ISO_50221     = 50221; //ISO 2022 Japanese with halfwidth Katakana; Japanese (JIS-Allow 1 byte Kana)
+  static const UINT ISO_50222     = 50222; //ISO 2022 Japanese JIS X 0201-1989; Japanese (JIS-Allow 1 byte Kana - SO/SI)
+  static const UINT ISO_50225     = 50225; //ISO 2022 Korean
+  static const UINT ISO_50227     = 50227; //ISO 2022 Simplified Chinese; Chinese Simplified (ISO 2022)
+  static const UINT ISO_50229     = 50229; //ISO 2022 Traditional Chinese
+  static const UINT EBCDIC_50930  = 50930; //EBCDIC Japanese (Katakana) Extended
+  static const UINT EBCDIC_50931  = 50931; //EBCDIC US-Canada and Japanese
+  static const UINT EBCDIC_50933  = 50933; //EBCDIC Korean Extended and Korean
+  static const UINT EBCDIC_50935  = 50935; //EBCDIC Simplified Chinese Extended and Simplified Chinese
+  static const UINT EBCDIC_50936  = 50936; //EBCDIC Simplified Chinese
+  static const UINT EBCDIC_50937  = 50937; //EBCDIC US-Canada and Traditional Chinese
+  static const UINT EBCDIC_50939  = 50939; //EBCDIC Japanese (Latin) Extended and Japanese
+  static const UINT EUC_51932     = 51932; //EUC Japanese
+  static const UINT EUC_51936     = 51936; //EUC Simplified Chinese; Chinese Simplified (EUC)
+  static const UINT EUC_51949     = 51949; //EUC Korean
+  static const UINT EUC_51950     = 51950; //EUC Traditional Chinese
+  static const UINT CHI_52936     = 52936; //HZ-GB2312 Simplified Chinese; Chinese Simplified (HZ)
+  static const UINT CHI_54936     = 54936; //Windows XP and later: GB18030 Simplified Chinese (4 byte); Chinese Simplified (GB18030)
+  static const UINT ISCII_57002   = 57002; //ISCII Devanagari
+  static const UINT ISCII_57003   = 57003; //ISCII Bangla
+  static const UINT ISCII_57004   = 57004; //ISCII Tamil
+  static const UINT ISCII_57005   = 57005; //ISCII Telugu
+  static const UINT ISCII_57006   = 57006; //ISCII Assamese
+  static const UINT ISCII_57007   = 57007; //ISCII Odia
+  static const UINT ISCII_57008   = 57008; //ISCII Kannada
+  static const UINT ISCII_57009   = 57009; //ISCII Malayalam
+  static const UINT ISCII_57010   = 57010; //ISCII Gujarati
+  static const UINT ISCII_57011   = 57011; //ISCII Punjabi
+  static const UINT UTF7          = 65000; //Unicode (UTF-7)
+  static const UINT UTF8          = 65001; //Unicode (UTF-8)
+  ConsoleCodePage(UINT newCP=ANSI_1252): oldCP(::GetConsoleOutputCP()) { ::SetConsoleOutputCP(newCP); }
+  ~ConsoleCodePage() {::SetConsoleOutputCP(oldCP);}
+};
+
+#endif // _CONSOLE_CP_

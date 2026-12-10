@@ -1,0 +1,18 @@
+#define USE_CONSOLE
+#ifdef USE_CONSOLE
+#include <stdio.h>
+// this class allow you to use printf in any Windows GUI application
+class CConsole
+{ 
+public: 
+#pragma warning( push )
+#pragma warning( disable : 4996)
+  // attach to the parent console if any (as command line launching) or create a new one
+  CConsole() { if(!::AttachConsole(ATTACH_PARENT_PROCESS)) ::AllocConsole(); freopen("CONOUT$","wb",stdout); } 
+  ~CConsole() { fclose(stdout); ::FreeConsole(); }
+#pragma warning( pop )
+};
+// this global object can be erased by linker optimizations in Release version so better use this class
+// as an acestor of any unique object of your application like CWinApp object in a MFC application
+__declspec(selectany) CConsole globConsole;
+#endif //USE_CONSOLE

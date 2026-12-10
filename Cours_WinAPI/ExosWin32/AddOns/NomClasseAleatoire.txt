@@ -1,0 +1,3 @@
+    TCHAR name[32];
+    LARGE_INTEGER t; ::QueryPerformanceCounter(&t);
+    wsprintf(name,_T("Cls#%08lX"),t.LowPart);

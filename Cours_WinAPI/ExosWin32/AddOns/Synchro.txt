@@ -1,0 +1,17 @@
+  COLORREF RandColor()
+  {
+    static COLORREF last_clr=0x0000FF;
+    LARGE_INTEGER t; ::QueryPerformanceCounter(&t);
+    return last_clr=(~last_clr^(t.LowPart*t.LowPart*t.LowPart))&0xFFFFFF;
+  }
+  void SlowWork(int idx)
+  {
+    RECT r; ::GetClientRect(m_hWnd,&r);
+    HDC dc=::GetDC(m_hWnd);
+    HGDIOBJ hpen=::CreatePen(PS_SOLID,1,RandColor());
+    HGDIOBJ holdpen=::SelectObject(dc,hpen);
+    for(int y=0; y<r.bottom; y++) {MoveToEx(dc,idx*r.right/4,y,0);LineTo(dc,(idx+1)*r.right/4,y); Sleep(30);}
+    ::SelectObject(dc,holdpen);
+    ::DeletePen(hpen);
+    ::ReleaseDC(m_hWnd,dc);
+  }
